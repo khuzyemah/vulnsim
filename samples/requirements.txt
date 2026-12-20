@@ -1,0 +1,8 @@
+# Sample Python project for the VulnSim demo.
+# These versions are old on purpose, so the scanner has something to find.
+jinja2==3.1.2
+PyYAML==5.3.1
+requests[socks]==2.31.0     # extras like [socks] are handled
+flask>=2.0                  # not pinned, so it can't be checked
+numpy                       # no version at all
+-r dev-requirements.txt

@@ -1,0 +1,22 @@
+# VulnSim test file (Python / PyPI)
+# Old versions on purpose: each of these has publicly known vulnerabilities.
+Django==3.2.0
+Flask==2.2.4
+Werkzeug==2.0.0
+Jinja2==3.1.2
+PyYAML==5.3.1
+requests==2.31.0
+urllib3==1.26.4
+certifi==2022.9.24
+cryptography==3.3.1
+Pillow==8.0.0
+setuptools==65.5.0
+
+# A package with no known vulnerabilities in this version, to show a clean result
+six==1.16.0
+
+# These lines test the parser: they should be flagged, not crash the app
+numpy>=1.20             # not pinned
+pandas                  # no version
+gunicorn[gevent]==20.1.0 ; python_version >= "3.7"   # extras + environment marker
+-r dev-requirements.txt

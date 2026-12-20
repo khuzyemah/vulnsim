@@ -1,0 +1,31 @@
+VulnSim patch: no member names, fuller vulnerability explanations
+=================================================================
+
+What it changes (on top of the guided step-by-step interface)
+  - Member names are removed from every screen: the welcome cards, the progress
+    bar and the step headers now show only the module names.
+  - Step 2 (Detect): every vulnerability has an "Explain this vulnerability" panel
+    (the first one opens automatically) with four boxes:
+      * What it is: the type of weakness, in plain words
+      * How an attacker exploits it: the typical attack, plus the conditions from
+        the CVSS vector (over the network? login needed? victim action needed?)
+      * What it can do: the impact, and what this kind of weakness leads to
+      * What the advisory says: the start of the advisory's own description,
+        with a link to the full advisory
+    Below the boxes: the CVSS metrics, weakness type, other IDs and fixed versions.
+
+Files in this patch
+  app.py
+  ui.py
+  vulnsim/module2_detection.py   (the new explanations live in Module 2)
+  tests/test_module2.py          (3 new tests; 52 tests in total, all passing)
+  .streamlit/config.toml
+  requirements.txt
+
+How to install (Windows)
+  1. Close VulnSim if it is running (close the black window).
+  2. Right-click VulnSim_theme_patch.zip -> Extract All...
+  3. Browse to your VulnSim folder (the one that contains app.py and run_vulnsim.bat)
+     and press Extract.
+  4. When Windows asks, choose "Replace the files in the destination".
+  5. Start VulnSim again (double-click run_vulnsim.bat).
